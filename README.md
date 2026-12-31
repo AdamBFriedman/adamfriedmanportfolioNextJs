@@ -4,7 +4,7 @@ This site uses Next.js with the Pages Router, React, TypeScript, and Redux.
 
 ## Development
 
-Use Node.js 24, then run:
+Use Node.js 24.15 or newer in the 24.x line, or Node.js 26 or newer, then run:
 
 ```sh
 npm ci
@@ -35,5 +35,5 @@ protection to require `build-and-test`, and permission for the
 does not check out pull request code with its write token, and verifies branch
 protection before enabling auto-merge.
 
-ESLint remains on version 9 until the plugins bundled with
-`eslint-config-next` support version 10.
+Type checking uses TypeScript 7. The TypeScript 6 compatibility package is
+also installed for tools such as ESLint that still need its compiler API.
