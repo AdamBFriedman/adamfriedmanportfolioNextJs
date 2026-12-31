@@ -54,14 +54,14 @@ const Contact = () => {
             action="https://formsubmit.co/adam.friedman5@gmail.com"
             method="POST"
           >
-            <legend className="legendHeader">Get In Touch</legend>
+            <h2 className="legendHeader">Get In Touch</h2>
             <fieldset>
               <label
                 className="formLabel"
                 htmlFor="name-input"
-                aria-hidden="true"
               >
-                <PersonIcon />
+                <PersonIcon aria-hidden="true" />
+                <span className="visually-hidden">Name</span>
               </label>
               <input
                 className={isDarkMode ? "formInput formInputDark" : "formInput"}
@@ -75,9 +75,9 @@ const Contact = () => {
               <label
                 className="formLabel"
                 htmlFor="email-input"
-                aria-hidden="true"
               >
-                <EmailIcon />
+                <EmailIcon aria-hidden="true" />
+                <span className="visually-hidden">Email</span>
               </label>
               <input
                 className={isDarkMode ? "formInput formInputDark" : "formInput"}
@@ -91,9 +91,9 @@ const Contact = () => {
               <label
                 className="formLabel"
                 htmlFor="message-input"
-                aria-hidden="true"
               >
-                <MessageIcon />
+                <MessageIcon aria-hidden="true" />
+                <span className="visually-hidden">Message</span>
               </label>
               <textarea
                 className={isDarkMode ? "formInput formInputDark" : "formInput"}

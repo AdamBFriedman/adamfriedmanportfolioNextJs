@@ -98,15 +98,14 @@ const Navbar = () => {
                 <span key={index}>{letter}</span>
               ))}
             </Link>
-            {isDarkMode ? (
-              <div onClick={setMode} className={"off  ui-draggable lightbulb"}>
-                <div className={"lightBulb2"} style={{ opacity: 0 }}></div>
-              </div>
-            ) : (
-              <div onClick={setMode} className={"off  ui-draggable lightbulb"}>
-                <div className={"lightBulb2"} style={{ opacity: 1 }}></div>
-              </div>
-            )}
+            <button
+              type="button"
+              onClick={setMode}
+              className={"off  ui-draggable lightbulb"}
+              aria-label={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
+            >
+              <span className={"lightBulb2"} style={{ opacity: isDarkMode ? 0 : 1 }} />
+            </button>
           </>
         )}
       </Toolbar>

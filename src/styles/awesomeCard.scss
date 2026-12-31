@@ -86,3 +86,20 @@
   opacity: 1;
   transform: translate3d(0%, -30%, 100px);
 }
+
+@media screen and (max-width: 600px) {
+  .awesomeCard {
+    position: relative;
+  }
+
+  .character {
+    width: 200px;
+    height: 200px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .awesomeCard:hover .character {
+    transform: translate3d(-50%, -30%, 100px);
+  }
+}

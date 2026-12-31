@@ -3,33 +3,24 @@ import { useRouter } from 'next/router';
 import styles from '../../src/styles/pageNoLongerExists.module.css';
 
 const PageNoLongerExists: React.FC = () => {
-  // 1. Initialize the router
   const router = useRouter();
 
-  // 2. Extract the dynamic segment (the project name) from the URL query
-  const rawProjectName = router.query.projectName as
-    | string
-    | undefined;
+  const rawProjectName = router.query.projectName;
 
-  // 3. Clean and format the name for display (e.g., PlayTable)
-  // Decode the URL (removes %20 for spaces) and replace dashes/underscores with spaces
-  const displayProjectName = rawProjectName
-    ? decodeURIComponent(rawProjectName).replace(/[-_]/g, ' ')
-    : 'This Project'; // Fallback name
+  const displayProjectName = typeof rawProjectName === 'string' && rawProjectName
+    ? rawProjectName.replace(/[-_]/g, ' ')
+    : 'This Project';
 
-  // 4. Handle going back to previous page
   const handleRewind = () => {
     router.back();
   };
 
   return (
-    // Use className attribute with imported styles object
     <div className={styles.container}>
       <div className={styles.gridOverlay} />
       <div className={styles.contentWrapper}>
         <h1 className={styles.errorCode}>404</h1>
 
-        {/* 5. Use the dynamic project name in the Heading */}
         <h2 className={styles.heading}>
           {displayProjectName} No Longer Exists
         </h2>
