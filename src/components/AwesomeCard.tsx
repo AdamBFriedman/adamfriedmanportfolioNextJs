@@ -12,7 +12,7 @@ export const AwesomeCard = (props: AwesomeCardProps) => {
     <div className="awesomeCard">
       <div className="awesomeCardWrapper">
         <Image
-          alt="Project Image"
+          alt=""
           src={projectImage}
           width={300}
           height={300}
@@ -23,7 +23,7 @@ export const AwesomeCard = (props: AwesomeCardProps) => {
       </div>
       <div style={{ width: 300, height: 300 }}>
         <Image
-          alt="Project Character Image"
+          alt=""
           src={hoverImage}
           className="character"
           width={300}

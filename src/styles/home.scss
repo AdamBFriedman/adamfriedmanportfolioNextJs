@@ -1,3 +1,5 @@
+@use "sass:math";
+
 @property --angle {
   syntax: "<angle>";
   inherits: true;
@@ -11,7 +13,7 @@
 }
 
 $walls: 6;
-$half: $walls / 2;
+$half: math.div($walls, 2);
 $surfaces: $walls * 2;
 
 :root {

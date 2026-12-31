@@ -13,6 +13,8 @@ const store = configureStore({
   reducer: rootReducer,
 });
 
+export type RootState = ReturnType<typeof store.getState>;
+
 setupListeners(store.dispatch);
 
 export default store;

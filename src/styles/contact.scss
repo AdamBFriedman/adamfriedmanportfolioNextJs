@@ -58,6 +58,9 @@ $transblack: rgba(0, 0, 0, 0.3);
     margin: 0.5em 0;
     text-align: center;
   }
+  .legendHeader {
+    font-weight: normal;
+  }
   .bio {
     display: flex;
     flex-direction: column;

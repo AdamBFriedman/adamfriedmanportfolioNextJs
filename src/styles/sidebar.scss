@@ -47,6 +47,8 @@
   justify-content: center;
 }
 .sideBarLightbulb {
+  border: 0;
+  padding: 0;
   width: 150px;
   height: 150px;
   background: url("https://lh4.googleusercontent.com/-katLGTSCm2Q/UJC0_N7XCrI/AAAAAAAABq0/6GxNfNW-Ra4/s300/lightbulb.png")
@@ -55,6 +57,7 @@
   transform: scale(0.75);
 }
 .sideBarLightBulb2 {
+  display: block;
   width: 150px;
   height: 150px;
   background: url("https://lh4.googleusercontent.com/-katLGTSCm2Q/UJC0_N7XCrI/AAAAAAAABq0/6GxNfNW-Ra4/s300/lightbulb.png")

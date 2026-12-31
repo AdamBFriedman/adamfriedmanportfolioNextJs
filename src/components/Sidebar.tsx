@@ -1,19 +1,20 @@
 import React from "react";
 import Link from "next/link";
-import { makeStyles, useTheme } from "@mui/material/styles";
+import { useTheme } from "@mui/material/styles";
 import Drawer from "@mui/material/Drawer";
 import Divider from "@mui/material/Divider";
 import List from "@mui/material/List";
 import { useDispatch, useSelector } from "react-redux";
 import { setMobileMenuClose } from "@/store/mobileMenu/mobileMenuSlice";
 import { setDarkMode, setLightMode } from "@/store/darkMode/darkModeSlice";
+import type { RootState } from "@/store/store";
 
 export const Sidebar = () => {
   const theme = useTheme();
   const dispatch = useDispatch();
-  const isDarkMode = useSelector((state: any) => state.isDarkMode.isDarkMode);
+  const isDarkMode = useSelector((state: RootState) => state.isDarkMode.isDarkMode);
   const isMobileMenuOpen = useSelector(
-    (state: any) => state.isMobileMenuOpen.isMobileMenuOpen
+    (state: RootState) => state.isMobileMenuOpen.isMobileMenuOpen
   );
 
   const setMode = () =>
@@ -58,25 +59,16 @@ export const Sidebar = () => {
           </List>
         </Link>
         <Divider className={isDarkMode ? "divider dividerDark" : "divider"} />
-        {isDarkMode ? (
-          <div className={"sideBarLightbulbWrapper"}>
-            <div
-              onClick={setMode}
-              className={["off", "ui-draggable", "sideBarLightbulb"].join(" ")}
-            >
-              <div className={"sideBarLightBulb2"} style={{ opacity: 0 }}></div>
-            </div>
-          </div>
-        ) : (
-          <div className={"sideBarLightbulbWrapper"}>
-            <div
-              onClick={setMode}
-              className={["off", "ui-draggable", "sideBarLightbulb"].join(" ")}
-            >
-              <div className={"sideBarLightBulb2"} style={{ opacity: 1 }}></div>
-            </div>
-          </div>
-        )}
+        <div className={"sideBarLightbulbWrapper"}>
+          <button
+            type="button"
+            onClick={setMode}
+            className={["off", "ui-draggable", "sideBarLightbulb"].join(" ")}
+            aria-label={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
+          >
+            <span className={"sideBarLightBulb2"} style={{ opacity: isDarkMode ? 0 : 1 }} />
+          </button>
+        </div>
       </div>
     </Drawer>
   );
